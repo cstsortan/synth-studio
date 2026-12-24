@@ -1,0 +1,648 @@
+{
+ "glasswire": [
+  {
+   "key": "string/brightness",
+   "address": "/Glasswire/string/brightness",
+   "min": 0,
+   "max": 1,
+   "init": 0.62,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "string/sustain",
+   "address": "/Glasswire/string/sustain",
+   "min": 0.3,
+   "max": 20,
+   "init": 5,
+   "step": 0.01,
+   "unit": "s"
+  },
+  {
+   "key": "string/pick_position",
+   "address": "/Glasswire/string/pick_position",
+   "min": 0.03,
+   "max": 0.5,
+   "init": 0.17,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "string/detune",
+   "address": "/Glasswire/string/detune",
+   "min": 0,
+   "max": 40,
+   "init": 7,
+   "step": 0.1,
+   "unit": "cent"
+  },
+  {
+   "key": "body/resonance",
+   "address": "/Glasswire/body/resonance",
+   "min": 0,
+   "max": 1,
+   "init": 0.35,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/reverb",
+   "address": "/room/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.28,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/size",
+   "address": "/room/size",
+   "min": 0.4,
+   "max": 10,
+   "init": 2.6,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "keys": [
+  {
+   "key": "tine/tone",
+   "address": "/Velvet/tine/tone",
+   "min": 0,
+   "max": 1,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "tine/bell",
+   "address": "/Velvet/tine/bell",
+   "min": 0,
+   "max": 1,
+   "init": 0.4,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "tine/decay",
+   "address": "/Velvet/tine/decay",
+   "min": 0.5,
+   "max": 15,
+   "init": 4,
+   "step": 0.01,
+   "unit": "s"
+  },
+  {
+   "key": "body/warmth",
+   "address": "/Velvet/body/warmth",
+   "min": 0,
+   "max": 1,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "tremolo/depth",
+   "address": "/Velvet/tremolo/depth",
+   "min": 0,
+   "max": 1,
+   "init": 0.3,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "tremolo/rate",
+   "address": "/Velvet/tremolo/rate",
+   "min": 0.2,
+   "max": 12,
+   "init": 4.5,
+   "step": 0.01,
+   "unit": "Hz"
+  },
+  {
+   "key": "room/reverb",
+   "address": "/Velvet/room/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.2,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/size",
+   "address": "/Velvet/room/size",
+   "min": 0.4,
+   "max": 10,
+   "init": 1.8,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "halo": [
+  {
+   "key": "bell/ratio",
+   "address": "/Halo/bell/ratio",
+   "min": 0.5,
+   "max": 12,
+   "init": 3.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "bell/strike",
+   "address": "/Halo/bell/strike",
+   "min": 0,
+   "max": 12,
+   "init": 3.2,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "bell/mellowing",
+   "address": "/Halo/bell/mellowing",
+   "min": 0.05,
+   "max": 10,
+   "init": 1.4,
+   "step": 0.01,
+   "unit": "s"
+  },
+  {
+   "key": "bell/ring",
+   "address": "/Halo/bell/ring",
+   "min": 0.3,
+   "max": 30,
+   "init": 7,
+   "step": 0.01,
+   "unit": "s"
+  },
+  {
+   "key": "bell/shimmer",
+   "address": "/Halo/bell/shimmer",
+   "min": 0,
+   "max": 8,
+   "init": 0.9,
+   "step": 0.01,
+   "unit": "Hz"
+  },
+  {
+   "key": "hall/reverb",
+   "address": "/hall/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.4,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "hall/size",
+   "address": "/hall/size",
+   "min": 0.4,
+   "max": 15,
+   "init": 5,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "aurora": [
+  {
+   "key": "saws/detune",
+   "address": "/Aurora/saws/detune",
+   "min": 0,
+   "max": 1,
+   "init": 0.32,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "saws/width",
+   "address": "/Aurora/saws/width",
+   "min": 0,
+   "max": 1,
+   "init": 0.75,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "filter/cutoff",
+   "address": "/Aurora/filter/cutoff",
+   "min": 60,
+   "max": 16000,
+   "init": 900,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "key": "filter/resonance",
+   "address": "/Aurora/filter/resonance",
+   "min": 0,
+   "max": 0.95,
+   "init": 0.3,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "filter/sweep",
+   "address": "/Aurora/filter/sweep",
+   "min": 0,
+   "max": 6,
+   "init": 2.2,
+   "step": 0.01,
+   "unit": "oct"
+  },
+  {
+   "key": "shape/attack",
+   "address": "/Aurora/shape/attack",
+   "min": 0.005,
+   "max": 5,
+   "init": 0.35,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "shape/release",
+   "address": "/Aurora/shape/release",
+   "min": 0.05,
+   "max": 10,
+   "init": 1.6,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "shape/drift",
+   "address": "/Aurora/shape/drift",
+   "min": 0,
+   "max": 1,
+   "init": 0.35,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "space/chorus",
+   "address": "/space/chorus",
+   "min": 0,
+   "max": 1,
+   "init": 0.4,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "space/reverb",
+   "address": "/space/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.35,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "space/size",
+   "address": "/space/size",
+   "min": 0.4,
+   "max": 15,
+   "init": 6,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "bass": [
+  {
+   "key": "tone/sub",
+   "address": "/Anchor/tone/sub",
+   "min": 0,
+   "max": 1,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "tone/shape",
+   "address": "/Anchor/tone/shape",
+   "min": 0,
+   "max": 1,
+   "init": 0.25,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "filter/cutoff",
+   "address": "/Anchor/filter/cutoff",
+   "min": 40,
+   "max": 8000,
+   "init": 240,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "key": "filter/resonance",
+   "address": "/Anchor/filter/resonance",
+   "min": 0,
+   "max": 0.95,
+   "init": 0.3,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "filter/envelope",
+   "address": "/Anchor/filter/envelope",
+   "min": 0,
+   "max": 6,
+   "init": 3.2,
+   "step": 0.01,
+   "unit": "oct"
+  },
+  {
+   "key": "filter/decay",
+   "address": "/Anchor/filter/decay",
+   "min": 0.03,
+   "max": 4,
+   "init": 0.35,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "amp/release",
+   "address": "/Anchor/amp/release",
+   "min": 0.02,
+   "max": 3,
+   "init": 0.12,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "amp/drive",
+   "address": "/Anchor/amp/drive",
+   "min": 0,
+   "max": 1,
+   "init": 0.2,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/reverb",
+   "address": "/room/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.06,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/size",
+   "address": "/room/size",
+   "min": 0.2,
+   "max": 6,
+   "init": 0.7,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "breath": [
+  {
+   "key": "player/breath",
+   "address": "/Breath/player/breath",
+   "min": 0,
+   "max": 1,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "player/air_noise",
+   "address": "/Breath/player/air_noise",
+   "min": 0,
+   "max": 0.6,
+   "init": 0.12,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "player/attack",
+   "address": "/Breath/player/attack",
+   "min": 0.005,
+   "max": 1,
+   "init": 0.06,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "vibrato/depth",
+   "address": "/Breath/vibrato/depth",
+   "min": 0,
+   "max": 1,
+   "init": 0.25,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "vibrato/rate",
+   "address": "/Breath/vibrato/rate",
+   "min": 0.5,
+   "max": 10,
+   "init": 5.2,
+   "step": 0.01,
+   "unit": "Hz"
+  },
+  {
+   "key": "tube/tone",
+   "address": "/Breath/tube/tone",
+   "min": 0,
+   "max": 1,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "tube/edge",
+   "address": "/Breath/tube/edge",
+   "min": 0.25,
+   "max": 0.7,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "hall/reverb",
+   "address": "/hall/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.3,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "hall/size",
+   "address": "/hall/size",
+   "min": 0.4,
+   "max": 12,
+   "init": 3.2,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "kit": [
+  {
+   "key": "kick/tune",
+   "address": "/Stomp/kick/tune",
+   "min": 35,
+   "max": 90,
+   "init": 50,
+   "step": 0.1,
+   "unit": "Hz"
+  },
+  {
+   "key": "kick/decay",
+   "address": "/Stomp/kick/decay",
+   "min": 0.1,
+   "max": 2,
+   "init": 0.5,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "snare/tone",
+   "address": "/Stomp/snare/tone",
+   "min": 120,
+   "max": 320,
+   "init": 190,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "key": "snare/snap",
+   "address": "/Stomp/snare/snap",
+   "min": 0,
+   "max": 1,
+   "init": 0.6,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "hats/decay",
+   "address": "/Stomp/hats/decay",
+   "min": 0,
+   "max": 1,
+   "init": 0.5,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "hats/tone",
+   "address": "/Stomp/hats/tone",
+   "min": 4000,
+   "max": 12000,
+   "init": 7000,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "key": "kit/drive",
+   "address": "/Stomp/kit/drive",
+   "min": 0,
+   "max": 1,
+   "init": 0.25,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/reverb",
+   "address": "/room/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.12,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/size",
+   "address": "/room/size",
+   "min": 0.2,
+   "max": 6,
+   "init": 0.8,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ],
+ "thud": [
+  {
+   "key": "body/pitch_drop",
+   "address": "/Thud/body/pitch_drop",
+   "min": 0,
+   "max": 60,
+   "init": 26,
+   "step": 0.1,
+   "unit": "st"
+  },
+  {
+   "key": "body/drop_time",
+   "address": "/Thud/body/drop_time",
+   "min": 4,
+   "max": 500,
+   "init": 40,
+   "step": 0.1,
+   "unit": "ms"
+  },
+  {
+   "key": "body/decay",
+   "address": "/Thud/body/decay",
+   "min": 0.04,
+   "max": 5,
+   "init": 0.55,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "body/drive",
+   "address": "/Thud/body/drive",
+   "min": 0,
+   "max": 1,
+   "init": 0.3,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "noise/level",
+   "address": "/Thud/noise/level",
+   "min": 0,
+   "max": 1,
+   "init": 0.3,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "noise/decay",
+   "address": "/Thud/noise/decay",
+   "min": 0.005,
+   "max": 3,
+   "init": 0.11,
+   "step": 0.001,
+   "unit": "s"
+  },
+  {
+   "key": "noise/colour",
+   "address": "/Thud/noise/colour",
+   "min": 150,
+   "max": 14000,
+   "init": 3400,
+   "step": 1,
+   "unit": "Hz"
+  },
+  {
+   "key": "room/reverb",
+   "address": "/room/reverb",
+   "min": 0,
+   "max": 1,
+   "init": 0.14,
+   "step": 0.01,
+   "unit": ""
+  },
+  {
+   "key": "room/size",
+   "address": "/room/size",
+   "min": 0.2,
+   "max": 6,
+   "init": 0.9,
+   "step": 0.01,
+   "unit": "s"
+  }
+ ]
+}

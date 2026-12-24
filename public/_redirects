@@ -1,0 +1,3 @@
+# Read by Cloudflare when the studio is deployed. A share link, /s/{id}, is no file:
+# it is answered with the page (status 200, the address stays), which reads the id.
+/s/* / 200

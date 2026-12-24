@@ -1,0 +1,59 @@
+[
+  {
+    "id": "glasswire",
+    "name": "Glasswire",
+    "kind": "Plucked string",
+    "accent": "#ffb454",
+    "about": "A plucked string between a harp and a nylon guitar: bright attack, rings for seconds, stops when the note ends. For arpeggios, picked chords and melodies, 36 to 88."
+  },
+  {
+    "id": "keys",
+    "name": "Velvet",
+    "kind": "Electric piano",
+    "accent": "#9db4ff",
+    "about": "A soft electric piano: a bell-like tine on a warm body, with a slow tremolo. The piano of the set, for chords, ballads and lo-fi, 36 to 96. Louder notes bark more."
+  },
+  {
+    "id": "halo",
+    "name": "Halo",
+    "kind": "FM bell",
+    "accent": "#8fe6ff",
+    "about": "A glassy FM bell with a long ringing tail. For sparse high melodies, chimes and accents, 57 to 96. Too many notes at once turn to haze."
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "kind": "Supersaw pad",
+    "accent": "#c79bff",
+    "about": "A wide, slow pad of seven detuned saws through a low-pass filter. It swells in over a third of a second, so hold its notes for a bar or more. For sustained chords, 36 to 84; open filter/cutoff to make it brighter."
+  },
+  {
+    "id": "bass",
+    "name": "Anchor",
+    "kind": "Synth bass",
+    "accent": "#ffe45c",
+    "about": "A round synth bass: saw and sub through a resonant filter that opens on each note. For bass lines, one note at a time, 24 to 55."
+  },
+  {
+    "id": "breath",
+    "name": "Breath",
+    "kind": "Waveguide flute",
+    "accent": "#7df2c0",
+    "about": "A breathy flute that speaks softly, with vibrato on held notes. For slow melodies and counter-melodies, one note at a time, 60 to 96."
+  },
+  {
+    "id": "kit",
+    "name": "Stomp",
+    "kind": "Drum kit",
+    "accent": "#ff6b9d",
+    "about": "A drum kit. The pitch chooses the drum, and velocity how hard it is hit. Notes can be short: a drum rings by itself.",
+    "drums": { "36": "kick", "37": "rim click", "38": "snare", "39": "clap", "41": "low tom", "42": "closed hat", "45": "mid tom", "46": "open hat", "48": "high tom", "49": "crash", "51": "ride", "70": "shaker" }
+  },
+  {
+    "id": "thud",
+    "name": "Thud",
+    "kind": "Drum voice",
+    "accent": "#ff7a59",
+    "about": "One synthetic drum, tuned by the note: booming kicks below 40, toms from 41 to 60, blips above. Use the kit for a full beat; this is for a single 808-style drum or a tuned tom line."
+  }
+]

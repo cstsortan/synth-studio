@@ -1,0 +1,12 @@
+# Read by Cloudflare when the studio is deployed (docs/deploy.md, "The studio on Cloudflare").
+# These rules are applied to files that exist only: an address that is no file is answered
+# by worker.js, which these rules do not touch.
+
+# A file under /static/ has its content in its name, so a browser may keep it for good.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The Faust libraries, packed into one file. They are text, and said to be text here
+# so that the file travels compressed (3 MB otherwise).
+/static/*.data
+  Content-Type: text/plain; charset=utf-8

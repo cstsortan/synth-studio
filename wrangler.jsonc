@@ -1,0 +1,15 @@
+// The studio as a Cloudflare Worker: the static files of dist/ (made by
+// `npm run build`), and worker.js for addresses that are no file.
+// See docs/deploy.md, "The studio on Cloudflare".
+{
+  "name": "synth-studio",
+  "compatibility_date": "2026-12-01",
+  // Runs only when no file matches: a missing file is a 404 that is never kept
+  "main": "worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  // custom_domain makes the DNS record and the certificate itself
+  "routes": [{ "pattern": "synth-studio.tsortanidis.app", "custom_domain": true }]
+}

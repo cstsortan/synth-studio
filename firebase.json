@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "database": "synth-studio",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": { "port": 8088 },
+    "auth": { "port": 9099 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

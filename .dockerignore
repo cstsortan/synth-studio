@@ -1,0 +1,13 @@
+# Only what the Dockerfile copies is sent to the builder: everything is
+# left out, then these are let back in.
+*
+!go.mod
+!go.sum
+!assets.go
+!package.json
+!package-lock.json
+!server/
+!docs/song-guide.md
+!docs/examples/
+!src/instruments/*.dsp
+!src/instruments/*.json

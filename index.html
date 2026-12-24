@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f1222" />
+    <meta name="description" content="Make a song in the browser: ask for one, play it, record it, and watch the sound draw figures in sand. Download it as audio or a video, or share it by link." />
+    <title>Synth studio</title>
+    <!-- visits: a build that has UMAMI_SRC and UMAMI_ID gets the Umami tag here, from vite.config.ts; any other build counts nothing -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d1b'/%3E%3Cpath d='M4 16c4-12 8-12 12 0s8 12 12 0' fill='none' stroke='%23ffb454' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script>
+      // The page must never sit on "Loading" without a word. This runs even when the page's own code never
+      // arrives, which is why it is here and not in that code. main.ts says which step it is on (boot.at)
+      // and when the page is ready (boot.done); a step that takes too long, or fails, is said on the page
+      // with a Try again, written to the console, and told to the studio's server by name.
+      (() => {
+        const LOADING = "Loading the Faust compiler";
+        const api = "%VITE_API_URL%";
+        const buttons = () => [document.getElementById("start-button"), document.getElementById("shared-play")].filter(Boolean);
+        let timer = 0;
+        let ready = false;
+        const told = new Set();
+
+        async function retry() {
+          for (const button of buttons()) button.disabled = true;
+          // A copy the browser was told to keep is fetched again first: a plain reload would use it as it is
+          const files = [...document.querySelectorAll("script[src], link[rel=stylesheet], link[rel=modulepreload]")].map((el) => el.src || el.href);
+          const fresh = Promise.all(files.map((url) => fetch(url, { cache: "reload" }).then((r) => r.blob(), () => null)));
+          await Promise.race([fresh, new Promise((done) => setTimeout(done, 8000))]);
+          location.reload();
+        }
+
+        function clear() {
+          clearTimeout(timer);
+          const note = document.getElementById("start-problem");
+          if (note) note.hidden = true;
+          for (const button of buttons()) {
+            if (button.onclick !== retry) continue;
+            button.onclick = null;
+            button.disabled = true;
+            button.textContent = LOADING;
+          }
+        }
+
+        /** Which step stalled, and why: to the console, and once a step to the studio's server (the step, the reason, the name of the page's script; nothing about the visitor) */
+        function tell(why) {
+          console.error(`[boot] ${boot.step}: ${why}`);
+          if (!/^https?:/.test(api) || told.has(boot.step)) return;
+          told.add(boot.step);
+          const build = (document.querySelector("script[type=module][src]")?.src ?? "").split("/").pop();
+          fetch(`${api.replace(/\/+$/, "")}/api/stalled?${new URLSearchParams({ step: boot.step, why: why.slice(0, 160), build })}`, { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {});
+        }
+
+        function fail(why) {
+          clearTimeout(timer);
+          if (ready) return;
+          tell(why);
+          const note = document.getElementById("start-problem");
+          const shared = document.getElementById("shared");
+          const panel = shared && !shared.hidden ? shared : document.getElementById("start");
+          if (!note || !panel) return;
+          note.textContent = why;
+          note.hidden = false;
+          panel.insertBefore(note, panel.querySelector(".shared-actions, .start-button"));
+          for (const button of buttons()) {
+            button.textContent = "Try again";
+            button.disabled = false;
+            button.onclick = retry;
+          }
+        }
+
+        const boot = (window.boot = {
+          step: "",
+          /** A step begins: if it is not over in this many seconds, the page says so */
+          at(step, seconds) {
+            clear();
+            boot.step = step;
+            timer = setTimeout(() => fail(`Still loading ${step}. It is taking longer than it should: keep waiting, or try again.`), seconds * 1000);
+          },
+          fail,
+          done() {
+            clear();
+            ready = true;
+          },
+        });
+        boot.at("the page's code", 15);
+
+        // The page's code did not arrive (a file answered with something else, a blocked request), or stopped as it began
+        addEventListener(
+          "error",
+          (e) => {
+            if (ready || boot.step !== "the page's code") return;
+            if (e.target instanceof HTMLScriptElement && e.target.type === "module") {
+              // The likeliest reason is a copy the browser kept from a bad moment, and a fresh one cures it:
+              // fetched once without asking, and no more than once in half a minute, so it can never go round
+              let unasked = false;
+              try {
+                unasked = Date.now() - Number(sessionStorage.getItem("boot-retry")) > 30_000;
+                sessionStorage.setItem("boot-retry", String(Date.now()));
+              } catch {
+                unasked = false;
+              }
+              if (!unasked) return fail("The page's code did not arrive. Try again fetches a fresh copy.");
+              tell("The page's code did not arrive: fetching a fresh copy");
+              void retry();
+            } else if (e.target === window && String(e.filename).startsWith(location.origin)) fail(`The page's code stopped as it began: ${e.message}`);
+          },
+          true,
+        );
+        // A page brought back from the browser's history as it was left, still not ready: start over
+        addEventListener("pageshow", (e) => {
+          if (e.persisted && !ready) location.reload();
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app" data-sound="off" data-mode="studio">
+      <header class="bar">
+        <h1 class="mark">Synth studio</h1>
+        <label class="title">
+          <span class="visually-hidden">Song title</span>
+          <input type="text" id="title" maxlength="80" autocomplete="off" spellcheck="false" />
+        </label>
+        <span class="song-meta" id="song-meta"></span>
+        <div class="bar-tools">
+          <!-- On a phone these five are behind "More"; on a wide screen they stand in the bar -->
+          <button type="button" class="tool more-open" id="more" popovertarget="more-menu">More</button>
+          <div class="more-menu" id="more-menu" popover>
+            <button type="button" class="tool" id="undo" disabled>Undo</button>
+            <button type="button" class="tool" id="redo" disabled>Redo</button>
+            <button type="button" class="tool" id="new-song">New song</button>
+            <button type="button" class="tool" id="download">Download</button>
+            <button type="button" class="tool" id="own-ai">Use your own AI</button>
+          </div>
+          <button type="button" class="tool tool-main" id="share">Share</button>
+        </div>
+      </header>
+
+      <form class="ask" id="ask">
+        <label class="ask-label" for="ask-text">Ask for a song</label>
+        <div class="ask-row">
+          <textarea id="ask-text" rows="2" maxlength="2000" placeholder="a slow lo-fi beat with rain and a sad piano"></textarea>
+          <button type="submit" class="ask-go" id="ask-go">Make it</button>
+        </div>
+        <!-- No songs left today, for this visitor or for everyone: the way to one's own assistant takes the prompt box's place -->
+        <div class="ask-closed" id="ask-closed" hidden>
+          <p id="ask-closed-text"></p>
+          <button type="button" class="ask-go" id="ask-own">Use your own AI assistant</button>
+        </div>
+        <ol class="thread" id="thread" aria-label="What was asked, and what was made"></ol>
+        <p class="ask-note" id="ask-note" role="status"></p>
+      </form>
+
+      <main class="stage" id="stage">
+        <canvas id="view" aria-label="A plate of sand shaken by the sound, with the waveform and the spectrum below it"></canvas>
+        <dl class="readout" aria-label="What the sound is doing">
+          <div><dt>Pitch</dt><dd id="read-pitch">–</dd></div>
+          <div><dt>Loudness</dt><dd id="read-level">–</dd></div>
+          <div><dt>Brightness</dt><dd id="read-bright">–</dd></div>
+          <div><dt>Voices</dt><dd id="read-voices">–</dd></div>
+        </dl>
+        <p class="engine"><span id="engine-note"></span>
+<a href="/licenses/notices.txt" target="_blank" rel="noopener">Open-source notices</a></p>
+        <div class="bench">
+          <figure class="trace" id="scope">
+            <figcaption><span>Waveform</span><span id="scope-note"></span></figcaption>
+            <div class="plot plot-wave"></div>
+          </figure>
+          <figure class="trace" id="spectrum">
+            <figcaption><span>Spectrum</span><span id="spectrum-note"></span></figcaption>
+            <div class="plot"></div>
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+          </figure>
+        </div>
+        <!-- On a phone: the one button that is always on the first screen -->
+        <div class="stage-play">
+          <button type="button" class="play" id="stage-play" aria-pressed="false">Play</button>
+          <p class="stage-where" id="stage-where" aria-hidden="true"></p>
+        </div>
+        <div class="start" id="start">
+          <p class="start-lead" id="start-lead">Ask for a song, or play one in yourself. Every instrument is a few dozen lines of Faust, and whatever plays shakes a plate of sand.</p>
+          <p class="start-problem" id="start-problem" role="alert" hidden></p>
+          <button type="button" class="start-button" id="start-button" disabled>Loading the Faust compiler</button>
+          <p class="start-hint" id="start-hint">Then press Play, or play the piano keys below<span class="desk">, the letter keys A to L, or a MIDI keyboard</span>.</p>
+        </div>
+        <!-- A song opened from a link: play it first, change it after -->
+        <div class="shared" id="shared" hidden>
+          <p class="shared-kicker">A song made in Synth studio</p>
+          <h2 class="shared-title" id="shared-title"></h2>
+          <p class="shared-meta" id="shared-meta"></p>
+          <div class="shared-actions">
+            <button type="button" class="start-button" id="shared-play" disabled>Loading the Faust compiler</button>
+            <button type="button" class="tool" id="remix" data-umami-event="remix">Remix</button>
+          </div>
+          <a class="shared-own" id="shared-own" href="/" data-umami-event="make-your-own">Make your own song</a>
+        </div>
+      </main>
+
+      <section class="song" aria-label="The song">
+        <div class="transport">
+          <button type="button" class="play" id="play" aria-pressed="false">Play</button>
+          <button type="button" class="record" id="record" aria-pressed="false">Record</button>
+          <button type="button" class="tool" id="click" aria-pressed="false" title="A click on every beat while recording">Click</button>
+          <button type="button" class="tool" id="snap" aria-pressed="true" title="Move recorded notes to the nearest sixteenth">Snap</button>
+          <label class="tempo"><input type="number" id="bpm" min="40" max="240" step="1" inputmode="numeric" /><span>bpm</span></label>
+          <p class="where" id="where" role="status"></p>
+        </div>
+
+        <div class="order">
+          <span class="order-label">Order</span>
+          <ol class="form" id="form" aria-label="The order the sections are played in"></ol>
+          <label class="add-to-form">
+            <span class="visually-hidden">Add a section to the end</span>
+            <select id="form-add"></select>
+          </label>
+        </div>
+
+        <div class="grid-wrap">
+          <div class="grid" id="grid" role="grid" aria-label="Tracks and what each plays in each section"></div>
+        </div>
+
+        <div class="detail" id="detail"></div>
+
+        <!-- Hidden until asked for: the Faust source of the selected track's instrument -->
+        <section class="maker" id="maker" hidden aria-labelledby="source-title">
+          <header class="panel-head">
+            <h2 id="source-title">How it is made</h2>
+            <span class="file" id="file"></span>
+            <button type="button" class="quiet" id="restore" hidden>Restore the original</button>
+            <button type="button" class="quiet" id="maker-close">Close</button>
+          </header>
+          <div class="editor" id="editor"></div>
+          <footer class="status" id="status" role="status" data-state="busy">Loading the Faust compiler</footer>
+        </section>
+      </section>
+
+      <section class="strip" aria-label="The selected track">
+        <div class="strip-head">
+          <span class="swatch" aria-hidden="true"></span>
+          <input type="text" class="track-name" id="track-name" maxlength="32" aria-label="Track name" autocomplete="off" spellcheck="false" />
+          <label class="pick">
+            <span class="visually-hidden">Instrument</span>
+            <select id="instrument"></select>
+          </label>
+          <button type="button" class="tool" id="hear" aria-pressed="false">Hear it</button>
+          <button type="button" class="tool" id="maker-open" aria-expanded="false" aria-controls="maker">See how it is made</button>
+          <!-- Where a finger is the pointer, the track rows have no room for this -->
+          <button type="button" class="tool touch-button" id="track-drop">Remove track</button>
+          <p class="strip-note" id="strip-note" role="status"></p>
+        </div>
+        <div class="control-list" id="controls"></div>
+      </section>
+
+      <footer class="keys">
+        <div class="keys-side">
+          <div class="octave">
+            <button type="button" class="quiet" id="octave-down" aria-label="An octave lower"><span class="desk">Z</span><span class="touch" aria-hidden="true">−</span></button>
+            <span>octave</span>
+            <button type="button" class="quiet" id="octave-up" aria-label="An octave higher"><span class="desk">X</span><span class="touch" aria-hidden="true">+</span></button>
+          </div>
+          <p class="keys-hint" id="keys-hint"></p>
+          <button type="button" class="quiet" id="midi">Connect MIDI</button>
+          <label class="volume">
+            <span>Volume</span>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" />
+          </label>
+        </div>
+        <div class="keyboard" id="keyboard" role="group" aria-label="Piano keyboard"></div>
+      </footer>
+    </div>
+
+    <dialog class="sheet" id="share-sheet" aria-labelledby="share-heading">
+      <form method="dialog" class="sheet-body">
+        <h2 id="share-heading">Share this song</h2>
+        <p class="sheet-lead">Whoever opens the link hears the song, sees the sand, and can remix it.</p>
+        <section class="sheet-part">
+          <h3>A short link</h3>
+          <p>The song is kept on the studio's server under a short address.</p>
+          <div class="copy-row">
+            <textarea id="short-link" rows="1" readonly placeholder="Not made yet" aria-label="Short link"></textarea>
+            <button type="button" class="tool tool-main" id="short-make">Make the link</button>
+            <button type="button" class="tool tool-main" id="short-share" hidden>Share…</button>
+          </div>
+          <p class="sheet-note" id="short-note" role="status"></p>
+        </section>
+        <section class="sheet-part">
+          <h3>A link that carries the song</h3>
+          <p>The whole song is inside the link itself, so it works without any server. It is long.</p>
+          <div class="copy-row">
+            <input type="text" id="long-link" readonly aria-label="Link that carries the song" />
+            <button type="button" class="tool" id="long-copy">Copy</button>
+          </div>
+          <p class="sheet-note" id="long-note" role="status"></p>
+        </section>
+        <div class="sheet-end"><button class="tool" value="close">Done</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="sheet" id="download-sheet" aria-labelledby="download-heading">
+      <form method="dialog" class="sheet-body">
+        <h2 id="download-heading">Download this song</h2>
+        <p class="sheet-lead">Rendered here in the page, from the same instruments you hear.</p>
+        <div class="choices">
+          <button type="button" class="choice-card" data-kind="video">
+            <strong>Video</strong>
+            <span>The sand dancing to the song, upright for a phone. MP4, 1080 by 1920.</span>
+          </button>
+          <button type="button" class="choice-card" data-kind="mp3">
+            <strong>MP3</strong>
+            <span>Small, plays anywhere.</span>
+          </button>
+          <button type="button" class="choice-card" data-kind="wav">
+            <strong>WAV</strong>
+            <span>Full quality, for working on it elsewhere.</span>
+          </button>
+        </div>
+        <div class="progress" id="download-progress" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="download-fill"></div></div>
+          <p class="sheet-note" id="download-note" role="status"></p>
+        </div>
+        <div class="sheet-end">
+          <button type="button" class="tool" id="download-cancel" hidden>Cancel</button>
+          <button class="tool" value="close" id="download-done">Done</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="sheet" id="own-sheet" aria-labelledby="own-heading">
+      <form method="dialog" class="sheet-body">
+        <h2 id="own-heading">Use your own AI assistant</h2>
+        <p class="sheet-lead">Synth studio is also a tool an AI assistant can use: an MCP server that asks for no account. Connect yours once, then ask it for songs in your own conversation, as many as you like.</p>
+        <div class="copy-row">
+          <textarea id="mcp-link" rows="1" readonly aria-label="Address of the Synth studio MCP server"></textarea>
+          <button type="button" class="tool tool-main" id="mcp-copy" data-umami-event="mcp-address-copied">Copy</button>
+        </div>
+        <ol class="steps">
+          <li>
+            Give your assistant this address. Where to put it:
+            <!-- Each of these is taken from that assistant's own documentation (December 2026). {address} is filled in by ui/share.ts -->
+            <div class="clients">
+              <details name="client">
+                <summary>Claude</summary>
+                <p>On the web or desktop, open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>. Choose Add, then Add custom connector. Paste the address and continue, choose No sign-in as the sign-in method, then Add. In a chat, turn it on under the + button, then Connectors.</p>
+              </details>
+              <details name="client">
+                <summary>Claude Code</summary>
+                <code class="command" data-command="claude mcp add --transport http synth-studio {address}"></code>
+              </details>
+              <details name="client">
+                <summary>ChatGPT</summary>
+                <p>On the web, in a Business, Enterprise or Edu workspace: open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">chatgpt.com/plugins</a>, select the plus button, then Add custom MCP server. Give it a name, paste the address as the Server URL, choose No authentication, and select Create as a plugin. In a chat, type @ and pick it.</p>
+              </details>
+              <details name="client">
+                <summary>Cursor</summary>
+                <p>Add this to <code>~/.cursor/mcp.json</code>, or to <code>.cursor/mcp.json</code> in a project:</p>
+                <code class="command" data-command='{ "mcpServers": { "synth-studio": { "url": "{address}" } } }'></code>
+              </details>
+              <details name="client">
+                <summary>VS Code with Copilot</summary>
+                <p>From the Command Palette run Chat: Open Customizations, select MCP Servers, then Add Server. Choose HTTP, paste the address, and name it synth-studio.</p>
+              </details>
+              <details name="client">
+                <summary>Gemini CLI</summary>
+                <code class="command" data-command="gemini mcp add --transport http synth-studio {address}"></code>
+                <p>In Antigravity CLI, which follows it:</p>
+                <code class="command" data-command="agy mcp add --type http synth-studio {address}"></code>
+              </details>
+              <details name="client">
+                <summary>Codex CLI</summary>
+                <code class="command" data-command="codex mcp add synth-studio --url {address}"></code>
+              </details>
+            </div>
+          </li>
+          <li>Ask for a song: “make me a slow lo-fi beat with rain and a sad piano in Synth studio”.</li>
+          <li>The answer has a link. Open it and the song plays here, ready to remix.</li>
+        </ol>
+        <div class="sheet-end"><button class="tool" value="close">Done</button></div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

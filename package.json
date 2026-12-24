@@ -1,0 +1,40 @@
+{
+  "name": "synth-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Make music in the browser with instruments written in Faust, and watch the sound move sand on a plate. Record, ask for a song, download it as audio or a vertical video, share it by link.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "vite --open",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "controls": "node scripts/controls.ts"
+  },
+  "dependencies": {
+    "@grame/faustwasm": "^0.25.1"
+  },
+  "devDependencies": {
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.4",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource/commit-mono": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "@types/node": "^26.6.12",
+    "@webgpu/types": "^0.1.74",
+    "codemirror": "^6.0.2",
+    "firebase": "^13.5.1",
+    "mediabunny": "^1.66.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "wasm-media-encoders": "^0.7.0"
+  }
+}

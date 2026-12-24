@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Export test</title>
+    <style>
+      body {
+        margin: 32px;
+        background: #0b0d1b;
+        color: #ece3d1;
+        font: 14px/1.5 ui-monospace, Menlo, monospace;
+      }
+      button {
+        margin-right: 8px;
+        padding: 6px 12px;
+        font: inherit;
+      }
+      pre {
+        color: #8c91ab;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- A test page for src/export: renders docs/examples/first-light.json and saves each file. Not part of the studio. -->
+    <p>
+      <button data-kind="wav">WAV</button><button data-kind="mp3">MP3</button><button data-kind="video">Video</button>
+      <button id="stop">Stop</button>
+    </p>
+    <pre id="log">Loading the compiler…</pre>
+    <script type="module" src="./export.ts"></script>
+  </body>
+</html>
